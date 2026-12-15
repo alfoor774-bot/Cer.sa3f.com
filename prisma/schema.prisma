@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Certificate {
+  id                String    @id @default(cuid())
+  certificateNumber String    @unique
+  recipientName     String
+  nationalId        String?
+  specialty         String?
+  issuerName        String
+  message           String    @db.Text
+  templateId        String
+  issueDate         DateTime
+  pdfUrl            String
+  qrCodeUrl         String
+  shortCode         String    @unique
+  isPublic          Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+
+  template          Template? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+
+  @@index([shortCode])
+  @@index([certificateNumber])
+  @@index([createdAt])
+}
+
+model MediaFile {
+  id         String   @id @default(cuid())
+  shortCode  String   @unique
+  fileName   String
+  mimeType   String
+  size       Int
+  storageUrl String
+  publicUrl  String
+  qrCodeUrl  String
+  uploadedBy String?
+  createdAt  DateTime @default(now())
+
+  @@index([shortCode])
+  @@index([createdAt])
+}
+
+model Template {
+  id           String        @id
+  name         String
+  previewImage String
+  htmlTemplate String        @db.Text
+  isActive     Boolean       @default(true)
+  certificates Certificate[]
+}
+
+model ViewLog {
+  id        String   @id @default(cuid())
+  shortCode String
+  ip        String
+  userAgent String
+  viewedAt  DateTime @default(now())
+
+  @@index([shortCode])
+  @@index([viewedAt])
+}
