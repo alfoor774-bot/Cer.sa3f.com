@@ -8,7 +8,6 @@ datasource db {
   directUrl = env("POSTGRES_URL_NON_POOLING")
 }
 
-
 model Certificate {
   id                String    @id @default(cuid())
   certificateNumber String    @unique
