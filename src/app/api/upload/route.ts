@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
     const safeName = sanitizeFileName(file.name);
     const ext = safeName.split(".").pop() || "bin";
     const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://cer-sa3f.com").replace(/\/$/, "");
-    const publicUrl = `${baseUrl}/view/${shortCode}`;
+    const publicUrl = `${baseUrl}/${shortCode}`;
 
     const qrBuffer = await generateQrBuffer(publicUrl);
     const [storageUrl, qrCodeUrl] = await Promise.all([
