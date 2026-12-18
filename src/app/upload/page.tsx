@@ -14,6 +14,7 @@ interface UploadResult {
 
 export default function UploadPage() {
   const [file, setFile] = useState<File | null>(null);
+  const [customCode, setCustomCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<UploadResult | null>(null);
@@ -29,6 +30,9 @@ export default function UploadPage() {
     try {
       const formData = new FormData();
       formData.append("file", file);
+      if (customCode.trim()) {
+        formData.append("customCode", customCode.trim());
+      }
 
       const res = await fetch("/api/upload", { method: "POST", body: formData });
       const data = await res.json();
@@ -47,8 +51,7 @@ export default function UploadPage() {
         رفع الصور والملفات وتحويلها إلى رابط وباركود — cer-sa3f
       </h1>
       <p className="mt-2 text-sm text-slate-500">
-        ارفع صورة (JPG, PNG, WEBP, GIF) أو ملف (PDF, DOCX, XLSX, PPTX, TXT) بحد أقصى 20MB لتوليد
-        رابط فريد وباركود جاهز للتحميل يفتح صفحة عرض باسم cer-sa3f.
+        ارفع صورة أو ملفاً وحدد كوداً مخصصاً للرابط (اختياري) لتوليد رابط مباشر وباركود جاهز للتحميل.
       </p>
 
       <form
@@ -61,6 +64,23 @@ export default function UploadPage() {
           onChange={(e) => setFile(e.target.files?.[0] || null)}
           className="block w-full cursor-pointer rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-sm text-slate-600"
         />
+
+        <div>
+          <label className="mb-1.5 block text-sm font-semibold text-slate-700">
+            كود الرابط المخصص (اختياري)
+          </label>
+          <input
+            type="text"
+            dir="ltr"
+            value={customCode}
+            onChange={(e) => setCustomCode(e.target.value)}
+            placeholder="مثال: CODE-1234567890"
+            className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-emerald-500 focus:outline-none"
+          />
+          <p className="mt-1 text-xs text-slate-400">
+            اتركه فارغاً لتوليد كود عشوائي تلقائياً.
+          </p>
+        </div>
 
         {error && <p className="rounded-xl bg-red-50 p-3 text-sm font-medium text-red-700">{error}</p>}
 
@@ -85,7 +105,7 @@ export default function UploadPage() {
                 href={`/view/${result.shortCode}`}
                 className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white"
               >
-                فتح صفحة cer-sa3f
+                فتح الملف مباشرة
               </Link>
               <a
                 href={result.qrCodeUrl}
