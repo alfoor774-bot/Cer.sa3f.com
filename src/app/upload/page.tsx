@@ -102,7 +102,7 @@ export default function UploadPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
               <Link
-                href={`/view/${result.shortCode}`}
+                href={`/${result.shortCode}`}
                 className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white"
               >
                 فتح الملف مباشرة
