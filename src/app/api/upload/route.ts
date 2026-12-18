@@ -18,9 +18,29 @@ export async function POST(req: NextRequest) {
     const formData = await req.formData();
     const file = formData.get("file");
     const uploadedBy = (formData.get("uploadedBy") as string | null)?.trim() || null;
+    const rawCustomCode = (formData.get("customCode") as string | null)?.trim() || "";
 
     if (!file || !(file instanceof File)) {
       return NextResponse.json({ error: "يرجى إرفاق صورة أو ملف" }, { status: 400 });
+    }
+
+    let shortCode = generateShortCode();
+    if (rawCustomCode) {
+      // السماح فقط بالأحرف الإنجليزية والأرقام والشرطة
+      if (!/^[a-zA-Z0-9_-]{3,40}$/.test(rawCustomCode)) {
+        return NextResponse.json(
+          { error: "الكود المخصص يجب أن يتكون من 3 إلى 40 حرفاً إنجليزياً أو رقماً أو شرطة (-)." },
+          { status: 400 }
+        );
+      }
+      const existing = await prisma.mediaFile.findUnique({ where: { shortCode: rawCustomCode } });
+      if (existing) {
+        return NextResponse.json(
+          { error: "هذا الكود مستخدم مسبقاً، يرجى اختيار كود آخر." },
+          { status: 409 }
+        );
+      }
+      shortCode = rawCustomCode;
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
@@ -29,7 +49,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: validation.error }, { status: 400 });
     }
 
-    const shortCode = generateShortCode();
     const safeName = sanitizeFileName(file.name);
     const ext = safeName.split(".").pop() || "bin";
     const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://cer-sa3f.com").replace(/\/$/, "");
