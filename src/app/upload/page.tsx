@@ -102,14 +102,15 @@ export default function UploadPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
               <Link
-                href={`/${result.shortCode}`}
+                href={`/index/${result.shortCode}`}
+
                 className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white"
               >
                 فتح الملف مباشرة
               </Link>
               <a
                 href={result.qrCodeUrl}
-                download={`cer-sa3f-qr-${result.shortCode}.png`}
+                download={`jicrcr-com-qr-${result.shortCode}.png`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950"
