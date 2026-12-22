@@ -42,7 +42,7 @@ export function sanitizeFileName(name: string): string {
 
 function matchesMagicBytes(mimeType: string, buffer: Buffer): boolean {
   if (buffer.length < 4) return false;
-  if (mimeType === "application/pdf") return buffer.subarray(0, 4).toString("ascii") === "%PDF";
+  if (mimeType === "application/pdf") return buffer.subarray(0, 1024).toString("latin1").includes("%PDF");
   if (mimeType === "image/png") return buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47;
   if (mimeType === "image/jpeg") return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
   if (mimeType === "image/gif") return buffer.subarray(0, 3).toString("ascii") === "GIF";
