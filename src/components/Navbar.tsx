@@ -8,7 +8,7 @@ export default function Navbar() {
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-sm font-black text-white">
             CS
           </span>
-          <span>cer-sa3f</span>
+          <span>jicrcr-com</span>
         </Link>
 
         <div className="flex items-center gap-4 text-sm font-semibold text-slate-700 sm:gap-6">
